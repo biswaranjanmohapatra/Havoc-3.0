@@ -8,9 +8,12 @@ export function ConfigNotice() {
         <Logo />
         <div className="mt-6 flex items-center gap-2 font-semibold"><Settings2 className="size-5 text-primary" /> Configuration required</div>
         <p className="mt-2 text-sm text-muted">
-          This deployment has no Supabase project connected, so accounts and data are unavailable. Set
-          <code className="mx-1 rounded bg-surface-2 px-1">NEXT_PUBLIC_SUPABASE_URL</code> and
-          <code className="mx-1 rounded bg-surface-2 px-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, apply the SQL migrations, and redeploy.
+          No valid Supabase project is connected, so accounts and data are unavailable. In
+          <code className="mx-1 rounded bg-surface-2 px-1">.env.local</code> set
+          <code className="mx-1 rounded bg-surface-2 px-1">NEXT_PUBLIC_SUPABASE_URL</code> to your project URL (it must start with
+          <code className="mx-1 rounded bg-surface-2 px-1">https://</code>) and
+          <code className="mx-1 rounded bg-surface-2 px-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to its anon key, apply the SQL migrations, then restart
+          <code className="mx-1 rounded bg-surface-2 px-1">npm run dev</code>.
         </p>
       </div>
     </div>

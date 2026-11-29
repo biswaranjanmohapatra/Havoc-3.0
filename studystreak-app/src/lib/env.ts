@@ -1,9 +1,20 @@
 /** Public Supabase configuration. Returns null when the app has not been configured yet. */
 export function getSupabaseConfig(): { url: string; anonKey: string } | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return parseSupabaseConfig(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+}
+
+/** Accepts only a real http(s) URL and a non-empty key, so a bad .env value can't crash requests. */
+export function parseSupabaseConfig(rawUrl: string | undefined, rawKey: string | undefined): { url: string; anonKey: string } | null {
+  const url = rawUrl?.trim().replace(/^["']|["']$/g, '');
+  const anonKey = rawKey?.trim().replace(/^["']|["']$/g, '');
   if (!url || !anonKey) return null;
-  return { url, anonKey };
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  } catch {
+    return null;
+  }
+  return { url: url.replace(/\/$/, ''), anonKey };
 }
 
 export function getSiteUrl(): string {

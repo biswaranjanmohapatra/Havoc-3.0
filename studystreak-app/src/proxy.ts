@@ -1,20 +1,21 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { isAuthPage, isProtectedPath } from '@/lib/routes';
+import { parseSupabaseConfig } from '@/lib/env';
 
 /**
  * Refreshes the Supabase session cookie on every request and gates protected pages.
  * Pages and API routes still validate the user themselves; this is the first line only.
  */
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const config = parseSupabaseConfig(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
   const { pathname } = request.nextUrl;
 
-  if (!url || !anonKey) {
-    // Not configured: let pages render their configuration notice.
+  if (!config) {
+    // Missing or invalid configuration: let pages render their configuration notice.
     return NextResponse.next();
   }
+  const { url, anonKey } = config;
 
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, anonKey, {

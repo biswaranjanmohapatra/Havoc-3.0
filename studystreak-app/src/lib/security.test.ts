@@ -161,3 +161,17 @@ describe('AI assistant without an API key', () => {
     expect(sum.action === 'summarize' && sum.data.summary.length).toBeGreaterThan(0);
   });
 });
+
+import { parseSupabaseConfig } from './env';
+describe('Supabase config parsing', () => {
+  it('accepts real URLs and tolerates quotes/whitespace', () => {
+    expect(parseSupabaseConfig('https://abc.supabase.co/', 'key')).toEqual({ url: 'https://abc.supabase.co', anonKey: 'key' });
+    expect(parseSupabaseConfig(' "https://abc.supabase.co" ', " 'key' ")).toEqual({ url: 'https://abc.supabase.co', anonKey: 'key' });
+  });
+  it('rejects placeholders and missing values instead of crashing', () => {
+    expect(parseSupabaseConfig('your-project-url', 'key')).toBeNull();
+    expect(parseSupabaseConfig('abc.supabase.co', 'key')).toBeNull();
+    expect(parseSupabaseConfig('https://abc.supabase.co', '')).toBeNull();
+    expect(parseSupabaseConfig(undefined, undefined)).toBeNull();
+  });
+});
