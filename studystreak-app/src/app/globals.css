@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   StudyStreak design tokens. Components reference roles, never raw hex, so
+   light and dark are each designed (not an automatic inversion).
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #f0eee8;
+  --surface-3: #e7e4dc;
+  --border: #e3dfd6;
+  --border-strong: #cfcabe;
+  --text: #16151a;
+  --text-muted: #625f6b;
+  --text-subtle: #8b8894;
+  --primary: #e2540a;
+  --primary-hover: #c94a08;
+  --primary-soft: #fdeee4;
+  --primary-fg: #ffffff;
+  --accent: #0d8f6f;
+  --accent-soft: #e2f5ef;
+  --danger: #c9302c;
+  --danger-soft: #fbe9e8;
+  --warning: #b86e00;
+  --warning-soft: #fdf2dc;
+  --ring: #e2540a66;
+  --shadow: 0 1px 2px rgb(22 21 26 / 0.05), 0 4px 16px -4px rgb(22 21 26 / 0.08);
+  /* charts (reference palette, light steps) */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-grid: #e9e6df;
+  --chart-axis: #8b8894;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0c0d11;
+  --surface: #14161c;
+  --surface-2: #1b1e26;
+  --surface-3: #242833;
+  --border: #262a34;
+  --border-strong: #353a47;
+  --text: #ecebf1;
+  --text-muted: #a3a1ae;
+  --text-subtle: #767483;
+  --primary: #ff7a33;
+  --primary-hover: #ff8f52;
+  --primary-soft: #2c1a10;
+  --primary-fg: #1a0d05;
+  --accent: #2cc79e;
+  --accent-soft: #0f2a23;
+  --danger: #f06763;
+  --danger-soft: #341716;
+  --warning: #f0b440;
+  --warning-soft: #33270f;
+  --ring: #ff7a3366;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-grid: #22262f;
+  --chart-axis: #767483;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --shadow-card: var(--shadow);
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-flicker: flicker 2.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.06) rotate(2deg); }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--primary-soft); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  input, textarea, select, button { font: inherit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Recharts: recessive grid/axes, text in text inks. */
+.recharts-cartesian-grid line { stroke: var(--chart-grid); }
+.recharts-cartesian-axis-tick-value { fill: var(--chart-axis); font-size: 11px; }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--chart-grid); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
