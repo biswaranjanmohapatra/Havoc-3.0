@@ -5,9 +5,11 @@ Flagsmith Experimentation.
 
 **Hackathon:** Toggle Wars: Flagsmith Experimentation Hackathon, Track 01: Test Something Real.
 
-**Production deployment:** https://studystreak-five-delta.vercel.app (deployed to Vercel by the team). Whether it is
-reachable, which commit it serves, and whether Production events reach Flagsmith have not been checked independently
-from our development environment. See [docs/FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md).
+**Live demo:** https://studystreak-five-delta.vercel.app (deployed to Vercel by the team). On 30 November 2026 the
+landing page and [`/supplementary-analysis`](https://studystreak-five-delta.vercel.app/supplementary-analysis) loaded,
+and the supplementary page showed the 1,000-visitor simulated dataset. Whether browser and server events from the live
+site reach Flagsmith's Production environment has not been checked independently. See
+[docs/FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md).
 
 > **About "🔥 1,240 students joined this week".** This is static demonstration copy shown to the treatment group. It is
 > not a verified count of real users. The page footer says so in both variants.
