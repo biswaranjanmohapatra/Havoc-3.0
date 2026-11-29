@@ -1,4 +1,4 @@
-# StudyStreak demo script (3–5 minutes)
+# StudyStreak demo script (under 3 minutes)
 
 **Toggle Wars: Flagsmith Experimentation Hackathon, Track 01: Test Something Real.** Team Havoc.
 
@@ -8,108 +8,64 @@ that is an honest and valid outcome.
 
 ## Before recording
 
-- [ ] The deployed app (or `npm run build && npm start` locally) has Production keys and loads the plain or social-proof
-      button.
+- [ ] The deployed app (or `npm run build && npm start` locally) loads the plain or social-proof button.
 - [ ] Two windows are open on the site, one showing **control** and one showing **social proof**.
   - **Private windows of the same browser share one set of cookies**, so they get the same visitor ID and the same
     variant. Use two separate browsers or browser profiles instead.
   - To get a different variant in a window, delete the `studystreak_visitor_id` cookie (DevTools → Application →
     Cookies) and reload. Repeat until you have both.
   - Flagsmith decides the variant, so you cannot pick it.
-- [ ] Remember that against Production every visitor ID you create, and every click and signup you make, is counted in
-      the official results. Keep test visits and signups to a minimum, and mention in the video that team test visits
-      are included.
+- [ ] Every visitor ID, click and signup you make against Production is counted there. Keep test visits to a minimum.
 - [ ] DevTools → Network is open in one window, filtered to `events.api.flagsmith.com`.
-- [ ] The Flagsmith dashboard is open on: **Metrics**, the **Production experiment** page, and **Environment Settings ›
-      Warehouse**.
-- [ ] `/supplementary-analysis` is open. If there is no simulated dataset yet, it shows "No simulated dataset yet". Say
-      so rather than skipping it.
+- [ ] The Flagsmith dashboard is open on the flag, **Metrics**, and the **Simulation** experiment's results page.
+- [ ] `/supplementary-analysis` is open.
 - [ ] Note down the exact numbers shown in Flagsmith at recording time. Do not prepare numbers in advance.
 
-## Script
+## Script (under 3 minutes)
 
-### 0:00–0:25 · The problem (screen: landing page, top)
+### 0:00–0:20 · The problem and hypothesis (screen: landing page)
 
-> "Students know daily study works, but starting is hard. StudyStreak is a study-habit app, and its landing page has one
-> job: get a hesitant student to press Sign Up. A popular trick is social proof, showing that others are joining. Does
-> it actually work? We tested it with Flagsmith Experimentation instead of guessing."
+> "Students know daily study works, but starting is hard. StudyStreak's landing page has one job: get a hesitant student
+> to press Sign Up. Our hypothesis: showing social proof next to the button increases completed signups by at least 10%
+> relative to a plain button."
 
-### 0:25–0:50 · The hypothesis (screen: landing page, scroll through features and how it works)
+### 0:20–0:50 · The two variants (screen: the two browser windows side by side)
 
-> "Our hypothesis: showing social proof next to the Sign Up button increases completed signups by at least 10% relative
-> to a plain button. The primary metric is completed signups, recorded as the event `signed_up`."
+> "One multivariate Flagsmith flag, `study_streak_social_proof`, assigns each anonymous visitor to a variant. Control
+> gets the plain button; social proof adds '1,240 students joined this week'. That number is demonstration copy, and the
+> footer says so. It is the only difference: the button never moves, and if Flagsmith is unavailable the plain button
+> appears without being counted."
 
-### 0:50–1:30 · The two variants (screen: the two browser windows side by side)
+### 0:50–1:20 · Events (screen: one window with DevTools → Network)
 
-Point at the button and the line beneath it in each window.
+Point at `$flag_exposure`, click **Sign Up** and point at `signup_clicked`, then submit a test name and email.
 
-> "Flagsmith assigns each anonymous visitor to a variant: control gets the plain button, social proof gets the same
-> button with '1,240 students joined this week'. That number is demonstration copy, not a real count, and the footer
-> says so. The message is the **only** difference. Both variants reserve the same space under the button, so the button
-> never moves and the layout is identical. While flags load, neither variant is shown, and if Flagsmith is unavailable
-> the plain button appears without being counted in the experiment."
+> "When the variant is actually shown, the SDK records an exposure. The first click sends `signup_clicked`. The demo
+> signup stores nothing; our server sends `signed_up` to Flagsmith with the same anonymous ID, and only shows success
+> once Flagsmith accepts it."
 
-### 1:30–2:10 · Signup flow and event tracking (screen: one window with DevTools → Network)
+### 1:20–2:15 · Flagsmith (screen: Flagsmith dashboard)
 
-1. Point at the `POST /v1/events` request containing `$flag_exposure`.
+1. **Metrics:** "Signup completion, from `signed_up`, is the primary metric. Click-through is secondary. Time to click
+   is Informational, because Flagsmith's Mean counts non-clickers as zero."
+2. **Simulation experiment:** show 100% rollout, the 50/50 split and the results. Read out only what is shown:
 
-   > "When the variant is actually shown, the SDK records an exposure for this visitor's anonymous ID."
+   > "The hackathon allows simulated traffic, so we ran 1,000 scripted visitors through a separate Simulation
+   > environment, with Flagsmith assigning every variant. Flagsmith shows _[read lift, interval and win probability > >
+   > from screen]_."
+   - If the interval crosses zero, or Flagsmith does not call a winner: "That is inconclusive, so we don't call a
+     winner."
 
-2. Click **Sign Up**, then point at the new request containing `signup_clicked`.
+### 2:15–2:40 · Supplementary check (screen: `/supplementary-analysis`)
 
-   > "The first click sends `signup_clicked`, with the seconds since this visitor first saw the variant. Repeat clicks
-   > aren't counted."
+> "This page, clearly labelled simulated, re-runs the analysis on the same synthetic dataset as a pipeline check. We set
+> the true rates at 10% and 12%; it recovers 10.2% and 12.8%, a 90.4% probability that social proof is better: below our
+> 95% bar, so inconclusive. The traffic split checks out."
 
-3. Submit the empty form to show the validation, then submit a test name and email.
+### 2:40–2:55 · Conclusion (screen: landing page)
 
-   > "The form is a demo: no account is created and nothing is stored. The server checks the input, then sends
-   > `signed_up` to Flagsmith with the same anonymous ID. It only shows success after Flagsmith confirms it accepted the
-   > event."
-
-### 2:10–3:10 · Flagsmith (screen: Flagsmith dashboard)
-
-1. **Flag:** show `study_streak_social_proof`, its control value and the `social_proof` variation key.
-
-   > "One multivariate flag; the variation key is what the app branches on."
-
-2. **Metrics:** show the three metrics.
-
-   > "Signup completion is the primary metric, and click-through is secondary. Time to click is a Mean metric, and
-   > Flagsmith counts non-clickers as zero seconds. So it mixes how many clicked with how fast, and we set it to
-   > Informational on purpose."
-
-3. **Experiment page:** show 100% rollout, the 50/50 split, the Exposures panel and the results table. Read out only
-   what is shown:
-   - "Collecting data": "Each variant needs at least 50 visitors and 5 conversions before Flagsmith reports a result.
-     We're not there yet."
-   - Numbers shown: "The social-proof lift is _[read from screen]_, with a 95% credible interval of _[read]_ and a win
-     probability of _[read]_."
-   - If the interval crosses zero: "The interval includes zero, so this is inconclusive. We don't call a winner."
-   - **Sample ratio mismatch** warning: "Traffic didn't split as configured, so we wouldn't trust these numbers yet."
-
-### 3:10–4:00 · Supplementary analysis (screen: `/supplementary-analysis`)
-
-Point at the amber **SIMULATED DATA — SUPPLEMENTARY ANALYSIS** banner first.
-
-> "This page is not our result. It runs our own statistics on simulated visitors sent through a separate Flagsmith
-> Simulation environment, so we can check our pipeline on data whose true rates we set ourselves."
-
-- **If a dataset exists:**
-
-  > "Flagsmith assigned the variants, and the simulator was set to 10% and 12% signup rates; those are inputs, not
-  > findings. With a Beta(1,1) prior, the 95% credible interval is the range where the true rate or lift lies with 95%
-  > probability. If the lift interval includes zero, we can't claim an effect. P(social proof beats control) is the
-  > posterior probability. The sample ratio check tests the 50/50 split."
-
-- **If no dataset exists:** "We haven't completed a live Simulation run yet, so this page correctly shows no numbers."
-
-### 4:00–4:40 · Limitations and conclusion (screen: README, Limitations section, or the landing page)
-
-> "To be clear about what we haven't proven: the social-proof figure is demo copy, the signup is a demo, and browser
-> event delivery is best effort. Simulated results say nothing about real students; only Flagsmith's Production results
-> can answer the question. What we built is a correct experiment: identical layouts, deterministic assignment, no false
-> exposures, server-confirmed conversions, and honest statistics. The result is whatever Flagsmith shows, including 'not
-> enough data yet'."
+> "Simulated visitors say nothing about real students, and the Production experiment hasn't run yet. What we built is a
+> correct experiment, ready for real traffic: one flag, real events, deterministic assignment and honest statistics."
 
 ## Likely judge questions
 

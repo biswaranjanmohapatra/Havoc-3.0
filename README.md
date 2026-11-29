@@ -435,8 +435,8 @@ No test needs real credentials or network access.
 
 ## Demo walkthrough
 
-A full 3–5 minute script, including what to show on each screen, is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). In
-short:
+A script for a video under 3 minutes, including what to show on each screen, is in
+[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). In short:
 
 1. Open `/`, introduce the problem and the hypothesis.
 2. Show the control and social-proof variants. Use two separate browsers or profiles: private windows of one browser
