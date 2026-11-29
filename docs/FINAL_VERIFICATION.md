@@ -107,9 +107,9 @@ access to Flagsmith's servers and no Flagsmith keys**, so nothing involving live
 
 ## Submission readiness
 
-| Item                                                         | Status                 | Evidence / action                                                                     |
-| ------------------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------- |
-| Feature branch pushed to `Subas-mohanty/flagsmith`           | Requires manual action | Not pushed. Pushing from the development session needs approval and GitHub App access |
-| Pull request into `main` opened for team review              | Requires manual action |                                                                                       |
-| Deployed demo URL: https://studystreak-five-delta.vercel.app | Not verified           | Deployed by the team; reachability not independently checked                          |
-| Video uploaded and submission form completed                 | Requires manual action |                                                                                       |
+| Item                                                         | Status                 | Evidence / action                                                                             |
+| ------------------------------------------------------------ | ---------------------- | --------------------------------------------------------------------------------------------- |
+| Code published to `biswaranjanmohapatra/Havoc-3.0`           | Verified               | Pushed to `main` as a standalone repository, with the history of the `studystreak/` directory |
+| Pull request into `main` opened for team review              | Not applicable         | The standalone repository has no upstream to review against                                   |
+| Deployed demo URL: https://studystreak-five-delta.vercel.app | Not verified           | Deployed by the team; reachability not independently checked                                  |
+| Video uploaded and submission form completed                 | Requires manual action |                                                                                               |

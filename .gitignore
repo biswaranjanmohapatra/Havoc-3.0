@@ -5,3 +5,13 @@
 !.env.example
 /simulation/*.tmp
 /simulation/*.backup-*.json
+
+# Standalone repository (previously covered by the Flagsmith monorepo's root .gitignore)
+.env*
+!.env.example
+.vercel/
+/coverage
+*.log
+.DS_Store
+.idea/
+.vscode/

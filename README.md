@@ -110,8 +110,8 @@ npm run simulate:traffic  (Simulation environment only) ────────
 | tsx                    | 4.23    | Running the simulator and analysis scripts                 |
 
 The project was developed and tested on **Node.js 22.23**. Next.js 16 needs at least 20.9, but other versions have not
-been tested, and `npm run simulate:traffic` relies on Node's `--env-file-if-exists` flag. The app lives in
-`studystreak/` inside a fork of the Flagsmith monorepo and does not depend on any other part of it.
+been tested, and `npm run simulate:traffic` relies on Node's `--env-file-if-exists` flag. The app was developed in
+`studystreak/` inside a fork of the Flagsmith monorepo and is published here as a standalone repository.
 
 ## Flagsmith integration
 
@@ -167,7 +167,8 @@ full procedure, including how to attach all three metrics, is in [docs/FLAGSMITH
 ## Local development
 
 ```bash
-cd studystreak
+git clone https://github.com/biswaranjanmohapatra/Havoc-3.0.git
+cd Havoc-3.0
 npm install
 cp .env.example .env.local    # then add your keys (see below)
 npm run dev                   # http://localhost:3000
@@ -187,7 +188,7 @@ Without any keys the page still works: it shows the plain button and records not
 
 ## Environment variables
 
-Real values go in `studystreak/.env.local`, which Git ignores. Never commit keys.
+Real values go in `.env.local`, which Git ignores. Never commit keys.
 
 | Variable                           | Environment | Secret?                                   | Read by                                                                         |
 | ---------------------------------- | ----------- | ----------------------------------------- | ------------------------------------------------------------------------------- |
@@ -204,7 +205,7 @@ The simulator sends synthetic visitors through the **Simulation** environment, s
 Flagsmith's own results can be exercised end to end without touching real traffic.
 
 ```bash
-# studystreak/.env.local must hold FLAGSMITH_SIMULATION_SERVER_KEY (the Simulation environment's server-side key)
+# .env.local must hold FLAGSMITH_SIMULATION_SERVER_KEY (the Simulation environment's server-side key)
 npm run simulate:traffic
 npm run simulate:traffic -- --visitors 1000 --seed 20261129 --control-signup-rate 0.10 --social-proof-signup-rate 0.12
 ```

@@ -43,11 +43,11 @@ StudyStreak does not need it.
 Each environment has its own keys. Copy them from the environment's settings: the client-side key is on the Environment
 settings page, and server-side keys are under **Environment settings → SDK Keys**.
 
-| Variable in `studystreak/.env.local` | Which key                                           | Secret?               |
-| ------------------------------------ | --------------------------------------------------- | --------------------- |
-| `FLAGSMITH_CLIENT_ENVIRONMENT_KEY`   | **Production** client-side environment key          | No (sent to browsers) |
-| `FLAGSMITH_SERVER_KEY`               | **Production** server-side key (starts with `ser.`) | **Yes**               |
-| `FLAGSMITH_SIMULATION_SERVER_KEY`    | **Simulation** server-side key (starts with `ser.`) | **Yes**               |
+| Variable in `.env.local`           | Which key                                           | Secret?               |
+| ---------------------------------- | --------------------------------------------------- | --------------------- |
+| `FLAGSMITH_CLIENT_ENVIRONMENT_KEY` | **Production** client-side environment key          | No (sent to browsers) |
+| `FLAGSMITH_SERVER_KEY`             | **Production** server-side key (starts with `ser.`) | **Yes**               |
+| `FLAGSMITH_SIMULATION_SERVER_KEY`  | **Simulation** server-side key (starts with `ser.`) | **Yes**               |
 
 Never put a key in chat, code, documentation or Git. `.env.local` is ignored by Git. On a hosting platform, set
 `FLAGSMITH_CLIENT_ENVIRONMENT_KEY` and `FLAGSMITH_SERVER_KEY` only. The Simulation key belongs only on the machine that
