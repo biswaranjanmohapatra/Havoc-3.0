@@ -51,8 +51,9 @@ Point at `$flag_exposure`, click **Sign Up** and point at `signup_clicked`, then
 2. **Simulation experiment:** show 100% rollout, the 50/50 split and the results. Read out only what is shown:
 
    > "The hackathon allows simulated traffic, so we ran 1,000 scripted visitors through a separate Simulation
-   > environment, with Flagsmith assigning every variant. Flagsmith shows _[read lift, interval and win probability > >
-   > from screen]_."
+   > environment, with Flagsmith assigning every variant. Here is what Flagsmith shows."
+
+   Read out the lift, interval and win probability exactly as shown.
    - If the interval crosses zero, or Flagsmith does not call a winner: "That is inconclusive, so we don't call a
      winner."
 
