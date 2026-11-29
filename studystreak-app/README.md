@@ -118,7 +118,7 @@ Never prefix secrets with `NEXT_PUBLIC_`. `.env*` files are git-ignored.
 
 ## Local development
 
-Requirements: Node 20.9+, Docker.
+Requirements: Node 20.9–26 (Node 24 LTS recommended; **Node 27 is not supported by Next.js 16** and fails with `headers.hasOwnProperty is not a function`), Docker for the local stack.
 
 ```bash
 npm install
